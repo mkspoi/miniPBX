@@ -23,6 +23,39 @@ MAX_FAILS = 3
 AST_TIMEOUT = 30
 BAN_SECS = 1800
 SETTINGS_FILE = '/opt/pbx-admin/settings.json'
+API_TOKEN = 'zk71soft26'
+CDR_CSV = '/var/log/asterisk/cdr-csv/Master.csv'
+
+
+def api_calls():
+    import csv as _csv
+    out=[]
+    recs={}
+    try:
+        for fn in os.listdir(REC_DIR):
+            if fn.endswith('.wav'):
+                uid=fn[:-4].rsplit('-',1)[-1]
+                if '.' in uid: recs[uid]=fn
+    except Exception: pass
+    try:
+        lines=open(CDR_CSV,encoding='utf-8',errors='replace').read().strip().split('\n')
+    except Exception:
+        return out
+    for ln in lines[-400:]:
+        try: f=next(_csv.reader([ln]))
+        except Exception: continue
+        if len(f)<17: continue
+        out.append({'start':f[9],'src':f[1],'dst':f[2],'ctx':f[3],'dur':f[12],'disp':f[14],'uid':f[16],'rec':recs.get(f[16],'')})
+    out.reverse()
+    return out[:200]
+
+def reply_json(self,obj,code=200):
+    body=json.dumps(obj,ensure_ascii=False).encode('utf-8')
+    self.send_response(code)
+    self.send_header('Content-Type','application/json; charset=utf-8')
+    self.send_header('Content-Length',str(len(body)))
+    self.end_headers()
+    self.wfile.write(body)
 
 def load_state():
     try:
@@ -48,7 +81,7 @@ def trunk_conf(host, user, pwd):
 [trunk]
 type=endpoint
 transport=transport-udp
-context=incoming
+context=inc-filter
 disallow=all
 allow=alaw,ulaw
 direct_media=no
@@ -69,6 +102,8 @@ password={pwd}
 [trunk-aor]
 type=aor
 contact=sip:{host}:5060
+qualify_frequency=30
+qualify_timeout=3.0
 
 [trunk-reg]
 type=registration
@@ -86,10 +121,86 @@ endpoint=trunk
 match=37.139.38.0/24
 '''
 
+PHONES_EXTRA = """
+
+[web100]
+type=endpoint
+media_address=45.144.235.209
+context=from-internal
+webrtc=yes
+disallow=all
+allow=alaw
+auth=web100
+aors=web100
+direct_media=no
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes
+dtmf_mode=rfc4733
+ice_support=yes
+dtls_auto_generate_cert=yes
+[web100]
+type=auth
+auth_type=userpass
+username=web100
+password=100500
+[web100]
+type=aor
+max_contacts=2
+remove_existing=yes
+
+[masterlab1245]
+type=endpoint
+media_address=45.144.235.209
+context=from-internal
+disallow=all
+allow=alaw
+auth=masterlab1245
+aors=masterlab1245
+direct_media=no
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes
+dtmf_mode=rfc4733
+[masterlab1245]
+type=auth
+auth_type=userpass
+username=masterlab1245
+password=f6f0dfb8f283
+[masterlab1245]
+type=aor
+max_contacts=2
+remove_existing=yes
+
+[100]
+type=endpoint
+media_address=45.144.235.209
+context=from-internal
+disallow=all
+allow=alaw
+auth=100
+aors=100
+direct_media=no
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes
+dtmf_mode=rfc4733
+[100]
+type=auth
+auth_type=userpass
+username=100
+password=100500
+[100]
+type=aor
+max_contacts=2
+remove_existing=yes
+"""
+
 def phones_conf(cfg):
     return f'''; Управляется админ-панелью — вручную не править
 [{cfg['extension']}]
 type=endpoint
+media_address=45.144.235.209
 context=from-internal
 transport=transport-udp
 disallow=all
@@ -114,7 +225,7 @@ max_contacts=2
 remove_existing=yes
 qualify_frequency=45
 qualify_timeout=3
-'''
+''' + PHONES_EXTRA
 
 TRUNK_OFF = '''; Транк ОТКЛЮЧЁН в админ-панели pbx.example.com
 ; Настройки сохранены и будут восстановлены при включении.
@@ -270,7 +381,7 @@ __TOGGLE__
 </form>
 </div>
 <h2>Статус</h2>
-<div class="card"><pre>__STATUS__</pre></div>
+<div class="card"><p>Телефон (iPhone): <b>__PHONEST__</b></p><pre>__STATUS__</pre></div>
 <h2>Записи разговоров</h2>
 <div class="card"><table id="rectable">
 <tr><td colspan="4" style="border:0;padding:0 0 6px">Все входящие и исходящие через транк записываются. Последние 50.</td></tr>
@@ -353,6 +464,8 @@ class H(BaseHTTPRequestHandler):
             toggle = ('<form method="post" action="/toggle">'
                       '<input type="hidden" name="action" value="on">'
                       '<button type="submit" style="display:block">Включить транк</button></form>')
+        import re as _re
+        phone_st = 'Онлайн ✓' if _re.search(r'phone100/.*Avail', status) else 'Офлайн ✗'
         recs = list_records()
         recs_html = ''.join(rec_row(*r) for r in recs) if recs else '<tr><td colspan="4">Пока нет записей.</td></tr>'
         page = (PAGE.replace('__MSG__', msg)
@@ -363,6 +476,7 @@ class H(BaseHTTPRequestHandler):
                     .replace('__PORT__', str(cfg['sip_port'])).replace('__EXT__', esc(cfg['extension']))
                     .replace('__EXTPWD__', esc(cfg['extension_password']))
                     .replace('__STATUS__', esc(status))
+                    .replace('__PHONEST__', phone_st)
                     .replace('__EXTSET__', esc(cfg.get('extension', '')))
                     .replace('__EXTPWDSET__', esc(cfg.get('extension_password', '')))
                     .replace('__PORTSET__', str(cfg.get('sip_port', '')))
@@ -376,6 +490,22 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if '/api/calls' in self.path or '/api/rec' in self.path:
+            q = parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
+            if q.get('k', [''])[0] != API_TOKEN:
+                reply_json(self, {'error': 'denied'}, 403); return
+            if '/api/calls' in self.path:
+                reply_json(self, {'calls': api_calls()}); return
+            f = q.get('f', [''])[0]
+            if re.fullmatch(r'[\w\-.]+\.wav', f) and os.path.isfile(os.path.join(REC_DIR, f)):
+                data = open(os.path.join(REC_DIR, f), 'rb').read()
+                self.send_response(200)
+                self.send_header('Content-Type', 'audio/wav')
+                self.send_header('Content-Disposition', 'attachment; filename="' + f + '"')
+                self.send_header('Content-Length', str(len(data)))
+                self.end_headers()
+                self.wfile.write(data); return
+            reply_json(self, {'error': 'not found'}, 404); return
         if not admin_enabled():
             self.send_response(404)
             self.send_header('Content-Type', 'text/plain; charset=utf-8')
@@ -409,10 +539,43 @@ class H(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b'Not Found')
             return
+        if self.path == '/root/pushsub':
+            n = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(n).decode('utf-8')
+            try:
+                import json as _j
+                sub = _j.loads(body)
+                if isinstance(sub, dict) and sub.get('endpoint') and sub.get('remove'):
+                    try: subs=_j.load(open('/opt/push/subscriptions.json'))
+                    except Exception: subs=[]
+                    subs=[x for x in subs if x.get('endpoint')!=sub['endpoint']]
+                    _j.dump(subs, open('/opt/push/subscriptions.json','w'))
+                    msg=b'removed'; self.send_response(200)
+                    self.send_header('Content-Type','text/plain'); self.send_header('Content-Length',str(len(msg))); self.end_headers(); self.wfile.write(msg); return
+                assert isinstance(sub, dict) and sub.get('endpoint') and sub.get('keys')
+                os.makedirs('/opt/push', exist_ok=True)
+                try:
+                    subs = _j.load(open('/opt/push/subscriptions.json'))
+                except Exception:
+                    subs = []
+                subs = [s for s in subs if s.get('endpoint') != sub['endpoint']]
+                subs.append(sub)
+                _j.dump(subs, open('/opt/push/subscriptions.json', 'w'))
+                msg = b'subscribed'
+                self.send_response(200)
+            except Exception:
+                msg = b'bad request'
+                self.send_response(400)
+            self.send_header('Content-Type', 'text/plain')
+            self.send_header('Content-Length', str(len(msg)))
+            self.end_headers()
+            self.wfile.write(msg)
+            return
         if not self.do_auth():
             return
         n = int(self.headers.get('Content-Length', 0))
-        q = parse_qs(self.rfile.read(n).decode('utf-8'))
+        body = self.rfile.read(n).decode('utf-8')
+        q = parse_qs(body)
         if self.path == '/save':
             host = (q.get('host', [''])[0]).strip()
             user = (q.get('username', [''])[0]).strip()

@@ -1,0 +1,426 @@
+log.to = "/project/minipbx/frpc-pbx.log"
+log.level = "info"
+log.maxDays = 1
+serverAddr = "45.144.235.209"
+serverPort = 7000
+auth.token = "25e496b6611b4f3ad633e8cd508d5b5a20ad3f96e0eb9b07"
+
+[[proxies]]
+name = "pbx-sip"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 21967
+remotePort = 21967
+
+[[proxies]]
+name = "pbx-admin"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8095
+remotePort = 8095
+[[proxies]]
+name = "pbx-rtp-10000"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10000
+remotePort = 10000
+
+[[proxies]]
+name = "pbx-rtp-10001"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10001
+remotePort = 10001
+
+[[proxies]]
+name = "pbx-rtp-10002"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10002
+remotePort = 10002
+
+[[proxies]]
+name = "pbx-rtp-10003"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10003
+remotePort = 10003
+
+[[proxies]]
+name = "pbx-rtp-10004"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10004
+remotePort = 10004
+
+[[proxies]]
+name = "pbx-rtp-10005"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10005
+remotePort = 10005
+
+[[proxies]]
+name = "pbx-rtp-10006"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10006
+remotePort = 10006
+
+[[proxies]]
+name = "pbx-rtp-10007"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10007
+remotePort = 10007
+
+[[proxies]]
+name = "pbx-rtp-10008"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10008
+remotePort = 10008
+
+[[proxies]]
+name = "pbx-rtp-10009"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10009
+remotePort = 10009
+
+[[proxies]]
+name = "pbx-rtp-10010"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10010
+remotePort = 10010
+
+[[proxies]]
+name = "pbx-rtp-10011"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10011
+remotePort = 10011
+
+[[proxies]]
+name = "pbx-rtp-10012"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10012
+remotePort = 10012
+
+[[proxies]]
+name = "pbx-rtp-10013"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10013
+remotePort = 10013
+
+[[proxies]]
+name = "pbx-rtp-10014"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10014
+remotePort = 10014
+
+[[proxies]]
+name = "pbx-rtp-10015"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10015
+remotePort = 10015
+
+[[proxies]]
+name = "pbx-rtp-10016"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10016
+remotePort = 10016
+
+[[proxies]]
+name = "pbx-rtp-10017"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10017
+remotePort = 10017
+
+[[proxies]]
+name = "pbx-rtp-10018"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10018
+remotePort = 10018
+
+[[proxies]]
+name = "pbx-rtp-10019"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10019
+remotePort = 10019
+
+[[proxies]]
+name = "pbx-rtp-10020"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10020
+remotePort = 10020
+
+[[proxies]]
+name = "pbx-rtp-10021"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10021
+remotePort = 10021
+
+[[proxies]]
+name = "pbx-rtp-10022"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10022
+remotePort = 10022
+
+[[proxies]]
+name = "pbx-rtp-10023"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10023
+remotePort = 10023
+
+[[proxies]]
+name = "pbx-rtp-10024"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10024
+remotePort = 10024
+
+[[proxies]]
+name = "pbx-rtp-10025"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10025
+remotePort = 10025
+
+[[proxies]]
+name = "pbx-rtp-10026"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10026
+remotePort = 10026
+
+[[proxies]]
+name = "pbx-rtp-10027"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10027
+remotePort = 10027
+
+[[proxies]]
+name = "pbx-rtp-10028"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10028
+remotePort = 10028
+
+[[proxies]]
+name = "pbx-rtp-10029"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10029
+remotePort = 10029
+
+[[proxies]]
+name = "pbx-rtp-10030"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10030
+remotePort = 10030
+
+[[proxies]]
+name = "pbx-rtp-10031"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10031
+remotePort = 10031
+
+[[proxies]]
+name = "pbx-rtp-10032"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10032
+remotePort = 10032
+
+[[proxies]]
+name = "pbx-rtp-10033"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10033
+remotePort = 10033
+
+[[proxies]]
+name = "pbx-rtp-10034"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10034
+remotePort = 10034
+
+[[proxies]]
+name = "pbx-rtp-10035"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10035
+remotePort = 10035
+
+[[proxies]]
+name = "pbx-rtp-10036"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10036
+remotePort = 10036
+
+[[proxies]]
+name = "pbx-rtp-10037"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10037
+remotePort = 10037
+
+[[proxies]]
+name = "pbx-rtp-10038"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10038
+remotePort = 10038
+
+[[proxies]]
+name = "pbx-rtp-10039"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10039
+remotePort = 10039
+
+[[proxies]]
+name = "pbx-rtp-10040"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10040
+remotePort = 10040
+
+[[proxies]]
+name = "pbx-rtp-10041"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10041
+remotePort = 10041
+
+[[proxies]]
+name = "pbx-rtp-10042"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10042
+remotePort = 10042
+
+[[proxies]]
+name = "pbx-rtp-10043"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10043
+remotePort = 10043
+
+[[proxies]]
+name = "pbx-rtp-10044"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10044
+remotePort = 10044
+
+[[proxies]]
+name = "pbx-rtp-10045"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10045
+remotePort = 10045
+
+[[proxies]]
+name = "pbx-rtp-10046"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10046
+remotePort = 10046
+
+[[proxies]]
+name = "pbx-rtp-10047"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10047
+remotePort = 10047
+
+[[proxies]]
+name = "pbx-rtp-10048"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10048
+remotePort = 10048
+
+[[proxies]]
+name = "pbx-rtp-10049"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10049
+remotePort = 10049
+
+[[proxies]]
+name = "pbx-rtp-10050"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 10050
+remotePort = 10050
+
+
+[[proxies]]
+name = "pbx-sip-tcp"
+type = "tcp"
+localIP = "192.168.0.250"
+localPort = 21967
+remotePort = 21967
+
+[[proxies]]
+name = "pbx-sip-5060-tcp"
+type = "tcp"
+localIP = "192.168.0.250"
+localPort = 21967
+remotePort = 5060
+
+[[proxies]]
+name = "pbx-sip-5060-udp"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 21967
+remotePort = 5060
+
+[[proxies]]
+name = "pbx-sip-443"
+type = "tcp"
+localIP = "192.168.0.250"
+localPort = 21967
+remotePort = 14443
+
+[[proxies]]
+name = "pbx-sip-tls"
+type = "tcp"
+localIP = "192.168.0.250"
+localPort = 5061
+remotePort = 14461
+
+[[proxies]]
+name = "tenda-admin"
+type = "tcp"
+localIP = "192.168.0.1"
+localPort = 80
+remotePort = 8090
+
+[[proxies]]
+name = "pbx-ws"
+type = "tcp"
+localIP = "192.168.0.250"
+localPort = 8088
+remotePort = 14444
