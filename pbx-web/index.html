@@ -133,7 +133,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(90% 50
   <div class='settings'>
     <div class='srow'><div style='flex:1'><div class='stitle'>Push-уведомления</div><div class='ssub'>Показывать звонок на экране, когда приложение закрыто</div></div><button class='sw' id='pushSw'><span class='knob'></span></button></div>
     <div class='srow'><div style='flex:1'><div class='stitle'>Аккаунт</div><div class='ssub'>web100 @ pbx.appvk.ru</div></div></div>
-    <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft-v11</div></div></div>
+    <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft-v12</div></div></div>
   </div>
 </section>
 </div>
@@ -174,8 +174,8 @@ function upd(){var has=!!numEl.textContent;phEl.style.display=has?'none':'block'
 var audio=new Audio();audio.autoplay=true;
 var ringInt=null,vibInt=null;
 function ring(on){try{if(on){var c=new(window.AudioContext||window.webkitAudioContext)();var burst=function(){var t=c.currentTime;[440,480].forEach(function(f){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.04);g.gain.setValueAtTime(.09,t+.9);g.gain.linearRampToValueAtTime(0,t+.95);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1);});};burst();ringInt=setInterval(burst,3000);if(navigator.vibrate){try{navigator.vibrate([500,300,500]);vibInt=setInterval(function(){navigator.vibrate([500,300,500]);},3000);}catch(x){}}window._rc=c;}else{if(ringInt){clearInterval(ringInt);ringInt=null;}if(vibInt){clearInterval(vibInt);vibInt=null;}if(navigator.vibrate){try{navigator.vibrate(0);}catch(x){}}if(window._rc)window._rc.close();}}catch(e){}}
-function idleUI(){setState('');clearTimer();upd();show(bhang,0);show(bmute,0);show(bspk,0);document.getElementById('incov').style.display='none';ring(false);try{hideCall();}catch(x){}setSt('Подключено','on');}
-function killCall(msg){if(session){try{session.terminate({status:486});}catch(x){}session=null;}document.getElementById('incov').style.display='none';ring(false);setState(msg||'');}
+function idleUI(){stopMic();setState('');clearTimer();upd();show(bhang,0);show(bmute,0);show(bspk,0);document.getElementById('incov').style.display='none';ring(false);try{hideCall();}catch(x){}setSt('Подключено','on');}
+function killCall(msg){stopMic();if(session){try{session.terminate({status:486});}catch(x){}session=null;}document.getElementById('incov').style.display='none';ring(false);setState(msg||'');}
 function connect(){
   if(typeof ua!=='undefined'&&ua){try{ua.stop();}catch(x){}}
   lastConnect=Date.now();
@@ -196,7 +196,7 @@ function connect(){
       session=s;var rn=(s.remote_identity&&s.remote_identity.uri)?s.remote_identity.uri.user:'';numEl.textContent=rn;upd();
       document.getElementById('incnum').textContent=rn||'Звонок';
       document.getElementById('incov').style.display='flex';setSt('Входящий!','ring');ring(true);
-      document.getElementById('ibans').onclick=function(){ring(false);document.getElementById('incov').style.display='none';showCall(numEl.textContent||'','Соединение…');if(!ua||!ua.isConnected()){setState('Связь потеряна — переподключение…');try{s.terminate();}catch(x){}session=null;idleUI();return;}setState('Микрофон…');getMic(function(stream){setState('Соединение…');try{s.answer({mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});}catch(err){setState('Ошибка: '+(err.message||err));}});};
+      document.getElementById('ibans').onclick=function(){ring(false);document.getElementById('incov').style.display='none';showCall(numEl.textContent||'','Соединение…');if(!ua||!ua.isConnected()){setState('Связь потеряна — переподключение…');try{s.terminate();}catch(x){}session=null;idleUI();return;}setState('Микрофон…');getMic(function(stream){setState('Соединение…');try{s.answer({mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});}catch(err){stopMic();setState('Ошибка: '+(err.message||err));}});};
       document.getElementById('ibrej').onclick=function(){ring(false);document.getElementById('incov').style.display='none';s.terminate();session=null;idleUI();loadHistSoon();};
       wire(s);
     }
@@ -215,9 +215,11 @@ function wire(s){
 }
 (function(){var lp=null,long=false;var pad=document.getElementById('pad');pad.addEventListener('touchstart',function(e){var b=e.target.closest('.key');if(!b)return;long=false;lp=setTimeout(function(){long=true;if(b.getAttribute('data-d')==='0'){numEl.textContent+='+';upd();}},450);},{passive:true});['touchend','touchmove','touchcancel'].forEach(function(ev){pad.addEventListener(ev,function(){clearTimeout(lp);},{passive:true});});pad.addEventListener('click',function(e){var b=e.target.closest('.key');if(!b)return;if(long)return;if(navigator.vibrate){try{navigator.vibrate(8);}catch(x){}}numEl.textContent+=b.getAttribute('data-d');upd();});})();
 bksp.onclick=function(){numEl.textContent=numEl.textContent.slice(0,-1);upd();};
+var micStream=null;
+function stopMic(){if(micStream){micStream.getTracks().forEach(function(t){try{t.stop();}catch(x){}});micStream=null;}}
 function getMic(ok,fail){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setState('Нет доступа к микрофону в этом браузере');alert('Открой страницу в Safari');if(fail)fail(null);return;}
-  navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(stream){ok(stream);}).catch(function(err){
+  navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(stream){micStream=stream;ok(stream);}).catch(function(err){stopMic();
     setState('Нет микрофона: '+err.name);
     alert('Разрешите микрофон: Настройки iPhone - Конфиденциальность и безопасность - Микрофон - включите для Safari (и для приложения с иконки). Потом откройте заново.');
     if(fail)fail(err);
