@@ -27,6 +27,27 @@ localPort = 8095
 remotePort = 8095
 
 [[proxies]]
+name = "tenda-admin"
+type = "tcp"
+localIP = "192.168.0.1"
+localPort = 80
+remotePort = 8090
+
+[[proxies]]
+name = "pbx-ws"
+type = "tcp"
+localIP = "192.168.0.250"
+localPort = 8088
+remotePort = 14444
+
+[[proxies]]
+name = "pbx-http"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8093
+remotePort = 14445
+
+[[proxies]]
 name = "pbx-rtp-10000"
 type = "udp"
 localIP = "192.168.0.250"
@@ -382,24 +403,5 @@ type = "udp"
 localIP = "192.168.0.250"
 localPort = 10050
 remotePort = 10050
-
 [[proxies]]
-name = "tenda-admin"
-type = "tcp"
-localIP = "192.168.0.1"
-localPort = 80
-remotePort = 8090
-
 [[proxies]]
-name = "pbx-ws"
-type = "tcp"
-localIP = "192.168.0.250"
-localPort = 8088
-remotePort = 14444
-
-[[proxies]]
-name = "pbx-http"
-type = "tcp"
-localIP = "127.0.0.1"
-localPort = 8093
-remotePort = 14445

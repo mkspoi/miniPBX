@@ -227,3 +227,232 @@
 2026-12-02 01:57:23.114 [I] [proxy/udp.go:90] [46083723f1c0acbe] [pbx-rtp-10029] incoming a new work connection for udp proxy, 45.144.235.209:7000
 2026-12-02 01:57:23.110 [I] [proxy/udp.go:90] [46083723f1c0acbe] [pbx-rtp-10026] incoming a new work connection for udp proxy, 45.144.235.209:7000
 2026-12-02 01:57:23.110 [I] [proxy/udp.go:90] [46083723f1c0acbe] [pbx-rtp-10032] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.262 [I] [sub/root.go:194] start frpc service for config file [/project/minipbx/frpc-pbx.toml] with aggregated configuration
+2026-12-02 02:22:38.262 [I] [client/service.go:312] try to connect to server...
+2026-12-02 02:22:38.312 [I] [client/service.go:332] [3c9a991a94cbf21a] login to server success, get run id [3c9a991a94cbf21a]
+2026-12-02 02:22:38.313 [I] [proxy/proxy_manager.go:183] [3c9a991a94cbf21a] proxy added: [pbx-admin pbx-http pbx-rtp-10000 pbx-rtp-10001 pbx-rtp-10002 pbx-rtp-10003 pbx-rtp-10004 pbx-rtp-10005 pbx-rtp-10006 pbx-rtp-10007 pbx-rtp-10008 pbx-rtp-10009 pbx-rtp-10010 pbx-rtp-10011 pbx-rtp-10012 pbx-rtp-10013 pbx-rtp-10014 pbx-rtp-10015 pbx-rtp-10016 pbx-rtp-10017 pbx-rtp-10018 pbx-rtp-10019 pbx-rtp-10020 pbx-rtp-10021 pbx-rtp-10022 pbx-rtp-10023 pbx-rtp-10024 pbx-rtp-10025 pbx-rtp-10026 pbx-rtp-10027 pbx-rtp-10028 pbx-rtp-10029 pbx-rtp-10030 pbx-rtp-10031 pbx-rtp-10032 pbx-rtp-10033 pbx-rtp-10034 pbx-rtp-10035 pbx-rtp-10036 pbx-rtp-10037 pbx-rtp-10038 pbx-rtp-10039 pbx-rtp-10040 pbx-rtp-10041 pbx-rtp-10042 pbx-rtp-10043 pbx-rtp-10044 pbx-rtp-10045 pbx-rtp-10046 pbx-rtp-10047 pbx-rtp-10048 pbx-rtp-10049 pbx-rtp-10050 pbx-sip pbx-sip-tcp pbx-ws tenda-admin]
+2026-12-02 02:22:38.327 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-admin] start proxy success
+2026-12-02 02:22:38.327 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10000] start proxy success
+2026-12-02 02:22:38.327 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10003] start proxy success
+2026-12-02 02:22:38.328 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10001] start proxy success
+2026-12-02 02:22:38.345 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10002] start proxy success
+2026-12-02 02:22:38.345 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-http] start proxy success
+2026-12-02 02:22:38.345 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10009] start proxy success
+2026-12-02 02:22:38.345 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10004] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10005] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10006] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10007] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10008] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10018] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10010] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10011] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10012] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10013] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10014] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10015] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10016] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10017] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10025] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10019] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10020] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10021] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10022] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10023] start proxy success
+2026-12-02 02:22:38.346 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10024] start proxy success
+2026-12-02 02:22:38.359 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10033] start proxy success
+2026-12-02 02:22:38.359 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10026] start proxy success
+2026-12-02 02:22:38.359 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10027] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10028] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10029] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10030] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10031] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10032] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10040] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10034] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10035] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10036] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10037] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10044] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10041] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10038] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10042] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10039] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10043] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10046] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10047] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10045] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10048] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10050] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-sip] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-rtp-10049] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-sip-tcp] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [pbx-ws] start proxy success
+2026-12-02 02:22:38.360 [I] [client/control.go:174] [3c9a991a94cbf21a] [tenda-admin] start proxy success
+2026-12-02 02:22:38.828 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10001] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.842 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10003] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.842 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10000] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.846 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10002] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.857 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10009] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.857 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10049] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.860 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10004] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.871 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10007] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.871 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10006] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.871 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10018] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.871 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10008] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.871 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10005] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.873 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10011] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.874 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10010] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.874 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10013] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.874 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10014] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.874 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10012] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10016] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10017] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10022] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10025] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10015] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10023] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10019] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10020] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10033] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10024] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.885 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10021] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.887 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10041] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.887 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10026] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10034] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10035] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10027] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10036] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10028] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10037] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10029] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10044] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10030] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10031] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10042] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10032] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.889 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10040] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.888 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10038] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.889 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10039] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.890 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10043] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.890 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10047] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.890 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10046] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.890 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10045] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.890 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10048] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.891 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-rtp-10050] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 02:22:38.891 [I] [proxy/udp.go:90] [3c9a991a94cbf21a] [pbx-sip] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:40.527 [I] [sub/root.go:194] start frpc service for config file [/project/minipbx/frpc-pbx.toml] with aggregated configuration
+2026-12-02 12:43:40.527 [I] [client/service.go:312] try to connect to server...
+2026-12-02 12:43:40.577 [I] [client/service.go:332] [984fd9529ff84826] login to server success, get run id [984fd9529ff84826]
+2026-12-02 12:43:40.578 [I] [proxy/proxy_manager.go:183] [984fd9529ff84826] proxy added: [pbx-admin pbx-http pbx-rtp-10000 pbx-rtp-10001 pbx-rtp-10002 pbx-rtp-10003 pbx-rtp-10004 pbx-rtp-10005 pbx-rtp-10006 pbx-rtp-10007 pbx-rtp-10008 pbx-rtp-10009 pbx-rtp-10010 pbx-rtp-10011 pbx-rtp-10012 pbx-rtp-10013 pbx-rtp-10014 pbx-rtp-10015 pbx-rtp-10016 pbx-rtp-10017 pbx-rtp-10018 pbx-rtp-10019 pbx-rtp-10020 pbx-rtp-10021 pbx-rtp-10022 pbx-rtp-10023 pbx-rtp-10024 pbx-rtp-10025 pbx-rtp-10026 pbx-rtp-10027 pbx-rtp-10028 pbx-rtp-10029 pbx-rtp-10030 pbx-rtp-10031 pbx-rtp-10032 pbx-rtp-10033 pbx-rtp-10034 pbx-rtp-10035 pbx-rtp-10036 pbx-rtp-10037 pbx-rtp-10038 pbx-rtp-10039 pbx-rtp-10040 pbx-rtp-10041 pbx-rtp-10042 pbx-rtp-10043 pbx-rtp-10044 pbx-rtp-10045 pbx-rtp-10046 pbx-rtp-10047 pbx-rtp-10048 pbx-rtp-10049 pbx-rtp-10050 pbx-sip pbx-sip-tcp pbx-sip5060 pbx-sip5060-tcp pbx-ws tenda-admin]
+2026-12-02 12:43:40.592 [I] [client/control.go:174] [984fd9529ff84826] [pbx-http] start proxy success
+2026-12-02 12:43:40.592 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10001] start proxy success
+2026-12-02 12:43:40.593 [I] [client/control.go:174] [984fd9529ff84826] [pbx-admin] start proxy success
+2026-12-02 12:43:40.593 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10000] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10006] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10002] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10003] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10004] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10005] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10009] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10007] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10008] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10011] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10010] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10013] start proxy success
+2026-12-02 12:43:40.611 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10012] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10015] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10014] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10017] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10016] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10020] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10018] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10019] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10022] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10021] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10025] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10023] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10024] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10028] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10026] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10027] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10031] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10029] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10030] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10037] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10032] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10033] start proxy success
+2026-12-02 12:43:40.625 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10035] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10036] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10041] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10038] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10039] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10040] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10044] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10034] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10042] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10046] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10043] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10045] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10048] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10047] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10050] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-rtp-10049] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-sip] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-sip-tcp] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-sip5060-tcp] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-sip5060] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [pbx-ws] start proxy success
+2026-12-02 12:43:40.626 [I] [client/control.go:174] [984fd9529ff84826] [tenda-admin] start proxy success
+2026-12-02 12:43:41.093 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10000] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.107 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10001] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.111 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10006] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.121 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-sip5060] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.125 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10002] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.136 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10004] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.136 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10005] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.136 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10003] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.139 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10009] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.139 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10008] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.139 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10012] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.139 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10007] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.139 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10010] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.139 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10011] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.139 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10013] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.149 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10015] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.149 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10016] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.149 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10014] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.150 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10017] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.150 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10020] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.150 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10018] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.150 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10019] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.150 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10022] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.150 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10025] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.150 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10021] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10040] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10044] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10023] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10026] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10034] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10042] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10027] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10028] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10024] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10031] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-sip] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10029] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10046] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.154 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10030] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10043] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10045] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10037] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10048] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10032] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10047] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10033] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10049] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10035] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10036] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10041] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10038] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10039] incoming a new work connection for udp proxy, 45.144.235.209:7000
+2026-12-02 12:43:41.155 [I] [proxy/udp.go:90] [984fd9529ff84826] [pbx-rtp-10050] incoming a new work connection for udp proxy, 45.144.235.209:7000
