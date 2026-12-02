@@ -403,3 +403,17 @@ type = "tcp"
 localIP = "127.0.0.1"
 localPort = 8093
 remotePort = 14445
+
+[[proxies]]
+name = "pbx-sip-5060"
+type = "udp"
+localIP = "192.168.0.250"
+localPort = 21967
+remotePort = 5060
+
+[[proxies]]
+name = "pbx-sip-5060-tcp"
+type = "tcp"
+localIP = "192.168.0.250"
+localPort = 21967
+remotePort = 5060
