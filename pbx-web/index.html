@@ -137,7 +137,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(90% 50
     <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft</div></div></div>
   </div>
 </section>
-<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v30 <span id='dbgln'></span></div>
+<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v31 <span id='dbgln'></span></div>
 </div>
 <div class='incov' id='incov'>
   <div class='in-ava'><svg viewBox='0 0 24 24'><path d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg></div>
@@ -209,7 +209,7 @@ function connect(){
       session=s;var rn=(s.remote_identity&&s.remote_identity.uri)?s.remote_identity.uri.user:'';numEl.textContent=rn;upd();
       document.getElementById('incnum').textContent=rn||'Звонок';
       document.getElementById('incov').style.display='flex';setSt('Входящий!','ring');ring(true);
-      document.getElementById('ibans').onclick=function(){unlockAudioEl();ring(false);document.getElementById('incov').style.display='none';showCall(numEl.textContent||'','Соединение…');if(!ua||!ua.isConnected()){setState('Связь потеряна — переподключение…');try{s.terminate();}catch(x){}session=null;idleUI();return;}setState('Микрофон…');getMic(function(stream){setState('Соединение…');try{s.answer({mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});}catch(err){stopMic();setState('Ошибка: '+(err.message||err));}});};
+      document.getElementById('ibans').onclick=function(){unlockAudioEl();ring(false);document.getElementById('incov').style.display='none';showCall(numEl.textContent||'','Соединение…');if(!ua||!ua.isConnected()){setState('Связь потеряна — переподключение…');try{s.terminate();}catch(x){}session=null;idleUI();return;}setState('Микрофон…');getMic(function(stream){setOutput();setState('Соединение…');try{s.answer({mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});}catch(err){stopMic();setState('Ошибка: '+(err.message||err));}});};
       document.getElementById('ibrej').onclick=function(){ring(false);document.getElementById('incov').style.display='none';s.terminate();session=null;idleUI();loadHistSoon();};
       wire(s);
     }
@@ -225,7 +225,7 @@ function wire(s){
   var tries=0;var iv=setInterval(function(){if(hooked){clearInterval(iv);return;}hookPC(s.connection);if(hooked||++tries>150){clearInterval(iv);}},100);
   s.on('progress',function(){setState('Гудки…');try{document.getElementById('callstate').textContent='Гудки…';}catch(x){}});
   s.on('accepted',function(){setState('Соединение…');show(bhang,1);bcall.classList.add('dis');document.getElementById('callstate').textContent='Соединение…';});
-  s.on('confirmed',function(){setState('Разговор');startTimer();show(bhang,1);show(bmute,1);show(bspk,1);bcall.classList.add('dis');keepAwake(true);document.getElementById('callstate').textContent='Разговор';dbg('cf');try{var p=audio.play();if(p&&p.catch)p.catch(function(){});audio.muted=true;setTimeout(function(){audio.muted=false;},150);}catch(x){}var wdN=0;var wd=setInterval(function(){wdN++;try{if(audio.paused){var pp=audio.play();if(pp&&pp.catch)pp.catch(function(){});dbg('wd'+wdN+'P');}if(window._rsrc&&!audio.paused){try{window._rsrc.disconnect();window._rsrc=null;dbg('wK');}catch(e){}}if(audio.muted){audio.muted=false;}var acW=getAUnlock();if(acW&&acW.state==='suspended'){try{acW.resume().catch(function(){});}catch(e){}}if(wdN===4&&lastRst&&audio.currentTime<0.05){waRoute(lastRst);dbg('wa');}}catch(x4){}if(wdN>=8)clearInterval(wd);},1000);});
+  s.on('confirmed',function(){setState('Разговор');startTimer();show(bhang,1);show(bmute,1);show(bspk,1);bcall.classList.add('dis');keepAwake(true);document.getElementById('callstate').textContent='Разговор';dbg('cf');setOutput();try{var p=audio.play();if(p&&p.catch)p.catch(function(){});audio.muted=true;setTimeout(function(){audio.muted=false;},150);}catch(x){}var wdN=0;var wd=setInterval(function(){wdN++;try{if(audio.paused){var pp=audio.play();if(pp&&pp.catch)pp.catch(function(){});dbg('wd'+wdN+'P');}if(window._rsrc&&!audio.paused){try{window._rsrc.disconnect();window._rsrc=null;dbg('wK');}catch(e){}}if(audio.muted){audio.muted=false;}var acW=getAUnlock();if(acW&&acW.state==='suspended'){try{acW.resume().catch(function(){});}catch(e){}}if(wdN===4&&lastRst&&audio.currentTime<0.05){waRoute(lastRst);dbg('wa');}}catch(x4){}if(wdN>=8)clearInterval(wd);},1000);});
   s.on('ended',function(){session=null;idleUI();keepAwake(false);hideCall();loadHistSoon();});
   s.on('failed',function(e){session=null;idleUI();keepAwake(false);hideCall();setState('Не удалось: '+(e.cause||''));loadHistSoon();});
 }
@@ -247,6 +247,7 @@ function callNumber(n){
   if(!ua||!ua.isRegistered()){setState('Нет связи с сервером — подождите');return;}
   unlockAudioEl();setState('Микрофон…');
   getMic(function(stream){
+    setOutput();
     session=ua.call('sip:'+n+'@pbx.appvk.ru',{mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});
     wire(session);setState('Вызов…');bcall.classList.add('dis');show(bhang,1);showCall(n,'Вызов…');
   });
