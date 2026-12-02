@@ -14,6 +14,21 @@ CLAIMS = {'sub': 'mailto:admin@appvk.ru'}
 
 REPEATS = 6
 INTERVAL = 10
+import subprocess as _sp
+
+def call_done():
+    try:
+        out = _sp.run(['asterisk','-rx','core show channels'], capture_output=True, text=True, timeout=5).stdout
+    except Exception:
+        return False
+    lines = out.splitlines()
+    for l in lines:
+        if ('PJSIP/web100-' in l or 'PJSIP/phone100-' in l or 'PJSIP/100-' in l) and ' Up ' in l:
+            return True
+    if not any('Dial(' in l for l in lines):
+        return True
+    return False
+
 
 def send_once(caller, subs):
     payload = json.dumps({
@@ -50,6 +65,9 @@ def main():
         print('no subscriptions')
         return
     for i in range(REPEATS):
+        if i > 0 and call_done():
+            print('call answered or gone, stop pushes', flush=True)
+            break
         dead = send_once(caller, subs)
         if dead:
             subs = [s for s in subs if s not in dead]
