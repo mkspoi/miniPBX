@@ -7,8 +7,8 @@
   "scope": "/root/soft/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#073a36",
-  "theme_color": "#073a36",
+  "background_color": "#0b0f15",
+  "theme_color": "#0b0f15",
   "icons": [
     {
       "src": "/root/soft/icon-192.png",
