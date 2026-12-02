@@ -135,11 +135,12 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(90% 50
 <section class='page' id='pageS' style='display:none'>
   <div class='settings'>
     <div class='srow'><div style='flex:1'><div class='stitle'>Push-уведомления</div><div class='ssub'>Показывать звонок на экране, когда приложение закрыто</div></div><button class='sw' id='pushSw'><span class='knob'></span></button></div>
+    <div class='srow' id='rtRow'><div style='flex:1'><div class='stitle'>Мелодия звонка</div><div class='ssub' id='rtName'>Классика</div></div><div class='ssub' style='padding-left:8px'>&#9654;</div></div>
     <div class='srow'><div style='flex:1'><div class='stitle'>Аккаунт</div><div class='ssub'>web100 @ pbx.appvk.ru</div></div></div>
     <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft</div></div></div>
   </div>
 </section>
-<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v50 <span id='dbgln'></span></div>
+<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v51 <span id='dbgln'></span></div>
 </div>
 <div class='incov' id='incov'>
   <div class='in-ava'><svg viewBox='0 0 24 24'><path d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg></div>
@@ -188,7 +189,14 @@ function relay(st){try{if(rIn){try{rIn.disconnect();}catch(e){}}var ac=getAUnloc
 function playRemote(st){try{lastRst=st;var ms=relay(st)||st;audio.srcObject=ms;audio.volume=1;audio.muted=false;var p=audio.play();if(p&&p.then){p.then(function(){dbg('p+');}).catch(function(e){dbg('p!'+((e&&e.name)||'?'));waRoute(st);});}try{audio.muted=true;setTimeout(function(){audio.muted=false;},120);}catch(x2){}setOutput();}catch(x){dbg('pX');}}
 try{document.addEventListener('touchstart',function(){unlockAudioEl();},{once:true,passive:true});document.addEventListener('click',function(){unlockAudioEl();},{once:true,passive:true});}catch(x){}
 var ringInt=null,vibInt=null;
-function ring(on){try{if(on){var c=new(window.AudioContext||window.webkitAudioContext)();var burst=function(){var t=c.currentTime;[440,480].forEach(function(f){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.04);g.gain.setValueAtTime(.09,t+.9);g.gain.linearRampToValueAtTime(0,t+.95);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1);});};burst();ringInt=setInterval(burst,3000);if(navigator.vibrate){try{navigator.vibrate([500,300,500]);vibInt=setInterval(function(){navigator.vibrate([500,300,500]);},3000);}catch(x){}}window._rc=c;}else{if(ringInt){clearInterval(ringInt);ringInt=null;}if(vibInt){clearInterval(vibInt);vibInt=null;}if(navigator.vibrate){try{navigator.vibrate(0);}catch(x){}}if(window._rc)window._rc.close();}}catch(e){}}
+var RT=[
+ {n:'Классика',p:3,ev:[[0,[440,480],.9]]},
+ {n:'Маримба',p:2.4,ev:[[0,[523],.18],[.22,[659],.18],[.44,[784],.18],[.66,[1047],.34],[1.1,[784],.18],[1.32,[659],.18],[1.54,[523],.4]]},
+ {n:'Цифровой',p:2,ev:[[0,[880],.12],[.2,[880],.12],[.4,[1174],.22],[.8,[880],.12],[1.0,[880],.12],[1.2,[1174],.22]]}
+];
+function rtIdx(){var i=parseInt(localStorage.getItem('ringtone')||'0');return(i>=0&&i<RT.length)?i:0;}
+function playRT(c,m){m.ev.forEach(function(e){var t=c.currentTime+e[0];e[1].forEach(function(f){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.setValueAtTime(.09,t+e[2]-.05);g.gain.linearRampToValueAtTime(0,t+e[2]);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+e[2]);});});}
+function ring(on){try{if(on){var c=new(window.AudioContext||window.webkitAudioContext)();var m=RT[rtIdx()];var burst=function(){playRT(c,m);};burst();ringInt=setInterval(burst,m.p*1000);if(navigator.vibrate){try{navigator.vibrate([500,300,500]);vibInt=setInterval(function(){navigator.vibrate([500,300,500]);},3000);}catch(x){}}window._rc=c;}else{if(ringInt){clearInterval(ringInt);ringInt=null;}if(vibInt){clearInterval(vibInt);vibInt=null;}if(navigator.vibrate){try{navigator.vibrate(0);}catch(x){}}if(window._rc)window._rc.close();}}catch(e){}}
 function idleUI(){stopMic();muted=false;spk=false;curSink='';try{audio.pause();audio.srcObject=null;}catch(x){}try{if(window._rsrc){window._rsrc.disconnect();window._rsrc=null;}}catch(x){}try{if(rIn){rIn.disconnect();rIn=null;}}catch(x){}setState('');clearTimer();upd();show(bhang,0);show(bmute,0);show(bspk,0);document.getElementById('incov').style.display='none';ring(false);try{hideCall();}catch(x){}setSt('Подключено','on');}
 function killCall(msg){stopMic();if(session){try{session.terminate({status:486});}catch(x){}session=null;}document.getElementById('incov').style.display='none';ring(false);setState(msg||'');}
 function connect(){
@@ -335,6 +343,8 @@ function pushOn(){
 }
 pushSw.onclick=function(){if(localStorage.getItem('pushOff')){pushOn();}else{pushOff();}};
 setPushUI();
+var rtRow=document.getElementById('rtRow');
+if(rtRow){var rtN=document.getElementById('rtName');rtN.textContent=RT[rtIdx()].n;rtRow.onclick=function(){var i=(rtIdx()+1)%RT.length;localStorage.setItem('ringtone',String(i));rtN.textContent=RT[i].n;try{var c=new(window.AudioContext||window.webkitAudioContext)();playRT(c,RT[i]);setTimeout(function(){try{c.close();}catch(x){}},(RT[i].p+1)*1000);}catch(x){}};}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/root/soft/sw.js').then(function(reg){
   if(localStorage.getItem('pushOff')){reg.pushManager.getSubscription().then(function(s){if(s)return s.unsubscribe();});}
   else if('PushManager' in window && Notification.permission==='granted'){subDone(reg);}
