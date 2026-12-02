@@ -133,7 +133,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(90% 50
   <div class='settings'>
     <div class='srow'><div style='flex:1'><div class='stitle'>Push-уведомления</div><div class='ssub'>Показывать звонок на экране, когда приложение закрыто</div></div><button class='sw' id='pushSw'><span class='knob'></span></button></div>
     <div class='srow'><div style='flex:1'><div class='stitle'>Аккаунт</div><div class='ssub'>web100 @ pbx.appvk.ru</div></div></div>
-    <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft-v12</div></div></div>
+    <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft-v13</div></div></div>
   </div>
 </section>
 </div>
@@ -171,7 +171,12 @@ function setState(t){stateEl.textContent=t;}
 function clearTimer(){if(tick){clearInterval(tick);tick=null;}secs=0;timerEl.textContent='';}
 function startTimer(){clearTimer();tick=setInterval(function(){secs++;var m=Math.floor(secs/60),s=secs%60;timerEl.textContent=calltmr.textContent=(m>0?m+':':'')+(m>0&&s<10?'0'+s:s);},1000);}
 function upd(){var has=!!numEl.textContent;phEl.style.display=has?'none':'block';bcall.classList[has?'remove':'add']('dis');}
-var audio=new Audio();audio.autoplay=true;
+var audio=new Audio();audio.autoplay=true;try{audio.setAttribute('playsinline','');audio.playsInline=true;audio.muted=false;}catch(x){}
+var aunlock=null;
+function getAUnlock(){if(!aunlock){try{aunlock=new(window.AudioContext||window.webkitAudioContext)();}catch(x){}}if(aunlock&&aunlock.state==='suspended'){try{aunlock.resume().catch(function(){});}catch(x){}}return aunlock;}
+function unlockAudioEl(){try{var ac=getAUnlock();var dest=ac.createMediaStreamDestination();audio.srcObject=dest.stream;var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(x){}}
+function playRemote(st){try{audio.srcObject=st;audio.muted=false;audio.volume=1;var p=audio.play();if(p&&p.catch)p.catch(function(){try{var ac=getAUnlock();var src=ac.createMediaStreamSource(st);var g=ac.createGain();g.gain.value=1;src.connect(g);g.connect(ac.destination);window._raf=window._raf||[];window._raf.push(src,g);}catch(x2){}});}catch(x){}}
+try{document.addEventListener('touchstart',function(){unlockAudioEl();},{once:true,passive:true});document.addEventListener('click',function(){unlockAudioEl();},{once:true,passive:true});}catch(x){}
 var ringInt=null,vibInt=null;
 function ring(on){try{if(on){var c=new(window.AudioContext||window.webkitAudioContext)();var burst=function(){var t=c.currentTime;[440,480].forEach(function(f){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.04);g.gain.setValueAtTime(.09,t+.9);g.gain.linearRampToValueAtTime(0,t+.95);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1);});};burst();ringInt=setInterval(burst,3000);if(navigator.vibrate){try{navigator.vibrate([500,300,500]);vibInt=setInterval(function(){navigator.vibrate([500,300,500]);},3000);}catch(x){}}window._rc=c;}else{if(ringInt){clearInterval(ringInt);ringInt=null;}if(vibInt){clearInterval(vibInt);vibInt=null;}if(navigator.vibrate){try{navigator.vibrate(0);}catch(x){}}if(window._rc)window._rc.close();}}catch(e){}}
 function idleUI(){stopMic();setState('');clearTimer();upd();show(bhang,0);show(bmute,0);show(bspk,0);document.getElementById('incov').style.display='none';ring(false);try{hideCall();}catch(x){}setSt('Подключено','on');}
@@ -196,7 +201,7 @@ function connect(){
       session=s;var rn=(s.remote_identity&&s.remote_identity.uri)?s.remote_identity.uri.user:'';numEl.textContent=rn;upd();
       document.getElementById('incnum').textContent=rn||'Звонок';
       document.getElementById('incov').style.display='flex';setSt('Входящий!','ring');ring(true);
-      document.getElementById('ibans').onclick=function(){ring(false);document.getElementById('incov').style.display='none';showCall(numEl.textContent||'','Соединение…');if(!ua||!ua.isConnected()){setState('Связь потеряна — переподключение…');try{s.terminate();}catch(x){}session=null;idleUI();return;}setState('Микрофон…');getMic(function(stream){setState('Соединение…');try{s.answer({mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});}catch(err){stopMic();setState('Ошибка: '+(err.message||err));}});};
+      document.getElementById('ibans').onclick=function(){unlockAudioEl();ring(false);document.getElementById('incov').style.display='none';showCall(numEl.textContent||'','Соединение…');if(!ua||!ua.isConnected()){setState('Связь потеряна — переподключение…');try{s.terminate();}catch(x){}session=null;idleUI();return;}setState('Микрофон…');getMic(function(stream){setState('Соединение…');try{s.answer({mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});}catch(err){stopMic();setState('Ошибка: '+(err.message||err));}});};
       document.getElementById('ibrej').onclick=function(){ring(false);document.getElementById('incov').style.display='none';s.terminate();session=null;idleUI();loadHistSoon();};
       wire(s);
     }
@@ -206,10 +211,10 @@ function connect(){
 setInterval(function(){if(typeof ua==='undefined'||!ua)return;if(!ua.isConnected()&&Date.now()-lastConnect>15000){setSt('Переподключение…','');connect();}},20000);
 var wlock=null;function keepAwake(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(w){wlock=w;}).catch(function(){});}else if(!on&&wlock){wlock.release().catch(function(){});wlock=null;}}catch(x){}}
 function wire(s){
-  s.on('peerconnection',function(ev){var pc=ev.peerconnection;pc.addEventListener('iceconnectionstatechange',function(){var st2=pc.iceConnectionState;if(st2==='checking')setState('Соединение…');else if(st2==='connected'||st2==='completed')setState('Разговор');else if(st2==='failed')setState('Канал не установлен');else if(st2==='disconnected')setState('Канал нестабилен…');});pc.addEventListener('addstream',function(e){audio.srcObject=e.stream;audio.play().catch(function(){});});pc.addEventListener('track',function(e){if(e.track.kind==='audio'){audio.srcObject=e.streams[0];audio.play().catch(function(){});}});});
+  s.on('peerconnection',function(ev){var pc=ev.peerconnection;pc.addEventListener('iceconnectionstatechange',function(){var st2=pc.iceConnectionState;if(st2==='checking')setState('Соединение…');else if(st2==='connected'||st2==='completed')setState('Разговор');else if(st2==='failed')setState('Канал не установлен');else if(st2==='disconnected')setState('Канал нестабилен…');});pc.addEventListener('addstream',function(e){playRemote(e.stream);});pc.addEventListener('track',function(e){if(e.track.kind==='audio'){playRemote((e.streams&&e.streams[0])||new MediaStream([e.track]));}});});
   s.on('progress',function(){setState('Гудки…');try{document.getElementById('callstate').textContent='Гудки…';}catch(x){}});
   s.on('accepted',function(){setState('Соединение…');show(bhang,1);bcall.classList.add('dis');document.getElementById('callstate').textContent='Соединение…';});
-  s.on('confirmed',function(){setState('Разговор');startTimer();show(bhang,1);show(bmute,1);show(bspk,1);bcall.classList.add('dis');keepAwake(true);document.getElementById('callstate').textContent='Разговор';});
+  s.on('confirmed',function(){setState('Разговор');startTimer();show(bhang,1);show(bmute,1);show(bspk,1);bcall.classList.add('dis');keepAwake(true);document.getElementById('callstate').textContent='Разговор';try{var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(x){}});
   s.on('ended',function(){session=null;idleUI();keepAwake(false);hideCall();loadHistSoon();});
   s.on('failed',function(e){session=null;idleUI();keepAwake(false);hideCall();setState('Не удалось: '+(e.cause||''));loadHistSoon();});
 }
@@ -229,7 +234,7 @@ function callNumber(n){
   n=(n||'').replace(/[^0-9+*#]/g,'');
   if(!n)return;
   if(!ua||!ua.isRegistered()){setState('Нет связи с сервером — подождите');return;}
-  setState('Микрофон…');
+  unlockAudioEl();setState('Микрофон…');
   getMic(function(stream){
     session=ua.call('sip:'+n+'@pbx.appvk.ru',{mediaStream:stream,mediaConstraints:{audio:true,video:false},pcConfig:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'turn:45.144.235.209:3478?transport=udp',username:'soft',credential:'turn26pz'}]}});
     wire(session);setState('Вызов…');bcall.classList.add('dis');show(bhang,1);showCall(n,'Вызов…');
