@@ -296,6 +296,88 @@ def load_settings():
     except Exception:
         return {}
 
+FRPC_TOML = '/project/minipbx/frpc-pbx.toml'
+FRPC_LOG = '/project/minipbx/frpc-pbx.log'
+FRPC_SVC = 'frpc-pbx'
+
+def frp_parse():
+    try:
+        txt = open(FRPC_TOML, encoding='utf-8').read()
+    except Exception:
+        return '', [], 10000, 0
+    header = txt.split('[[proxies]]')[0].rstrip() + chr(10)
+    proxies, rtp_ports = [], []
+    for block in txt.split('[[proxies]]')[1:]:
+        item = {}
+        for ln in block.split(chr(10)):
+            k, _, v = ln.partition('=')
+            k = k.strip(); v = v.strip().strip(chr(34))
+            if k in ('name','type','localIP','localPort','remotePort') and v:
+                item[k] = v
+        name = item.get('name','')
+        if not name or not item.get('type'):
+            continue
+        if name.startswith('pbx-rtp-') and name[8:].isdigit() and item.get('type')=='udp':
+            try: rtp_ports.append(int(item.get('remotePort','0')))
+            except Exception: pass
+        else:
+            proxies.append(item)
+    rtp_ports.sort()
+    base = rtp_ports[0] if rtp_ports else 10000
+    count = len(rtp_ports)
+    if count > 1 and rtp_ports != list(range(rtp_ports[0], rtp_ports[0]+count)):
+        proxies = proxies
+    return header, proxies, base, count
+
+def frp_status():
+    try:
+        act = subprocess.run(['systemctl','is-active',FRPC_SVC], capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        act = 'unknown'
+    st = {'service': act, 'proxies': {}}
+    try:
+        lines = open(FRPC_LOG, encoding='utf-8', errors='replace').read().strip().split(chr(10))[-400:]
+    except Exception:
+        lines = []
+    for ln in lines:
+        if 'start proxy success' in ln or 'start error' in ln:
+            seg = ln.split(' start proxy')[0]
+            a = seg.rfind('[')
+            b = seg.rfind(']')
+            if a >= 0 and b > a:
+                nm = seg[a+1:b]
+                st['proxies'][nm] = 'ok' if 'success' in ln else ln[ln.find('start error'):][:90]
+    return st
+
+def frp_toml_build(header, proxies, rtp_base, rtp_count):
+    out = [header.rstrip(), '']
+    for x in proxies:
+        out.append('[[proxies]]')
+        out.append('name = ' + chr(34) + x['name'] + chr(34))
+        out.append('type = ' + chr(34) + x['type'] + chr(34))
+        out.append('localIP = ' + chr(34) + x['localIP'] + chr(34))
+        out.append('localPort = ' + str(x['localPort']))
+        out.append('remotePort = ' + str(x['remotePort']))
+        out.append('')
+    for n in range(int(rtp_count)):
+        port = int(rtp_base) + n
+        out.append('[[proxies]]')
+        out.append('name = ' + chr(34) + 'pbx-rtp-%d' % port + chr(34))
+        out.append('type = ' + chr(34) + 'udp' + chr(34))
+        out.append('localIP = ' + chr(34) + '192.168.0.250' + chr(34))
+        out.append('localPort = %d' % port)
+        out.append('remotePort = %d' % port)
+        out.append('')
+    return chr(10).join(out) + chr(10)
+
+def frp_restart_svc():
+    try:
+        subprocess.run(['systemctl','restart',FRPC_SVC], capture_output=True, timeout=30)
+        time.sleep(4)
+        return True, ''
+    except Exception as e:
+        return False, str(e)
+
 def admin_enabled():
     # выключатель админки: {"admin_enabled": false} в settings.json — сайт отдаёт 404
     return load_settings().get('admin_enabled', True)
@@ -325,6 +407,7 @@ td:first-child{color:#9aa7b2;width:46%}
 #rectable td:nth-child(3){color:#9aa7b2;white-space:nowrap;width:70px}
 #rectable td:nth-child(4){width:42%}
 audio{width:100%;height:32px}
+#frptable td{border-top:1px solid #2a3642;font-size:13px;padding:5px 6px;vertical-align:middle}#frptable input{padding:6px 6px;font-size:13px}
 .msg{padding:12px 16px;border-radius:8px;margin-bottom:14px}
 .msg.ok{background:#0d2b21;color:#7ff0c0}.msg.bad{background:#2b1410;color:#ffb0a3}
 .st-on{color:#00c07f;font-weight:600}.st-off{color:#ff7d6b;font-weight:600}
@@ -379,6 +462,37 @@ __TOGGLE__
 <label><input type="checkbox" name="sure" value="1" required style="width:auto"> Да, отключить админку навсегда (до ручного включения)</label>
 <button class="danger" type="submit">Отключить админку</button>
 </form>
+</div>
+<h2>Тоннель FRP (порты и маршруты)</h2>
+<div class="card">
+<p>Вся связь с АТС снаружи идёт через тоннель FRP на <code>__FRPSERVER__</code>. Ниже — все прокси: публичный порт → локальный маршрут. SIP для телефонов: порт 21967 (udp+tcp). Звук (RTP): диапазон портов, по одному на линию. Статус службы: <b>__FRPSVC__</b></p>
+<form method="post" action="/frp_save">
+<table id="frptable">
+<tr style="color:#9aa7b2;font-size:12px"><td>Название</td><td>Тип</td><td>Локальный IP</td><td>Лок. порт</td><td>Публ. порт</td><td>Статус</td><td>Удалить</td></tr>
+__FRPROWS__
+<tr><td colspan="7" style="border:0;padding:8px 0 2px;color:#9fe8cd">Добавить прокси</td></tr>
+<tr>
+<td><input name="new_name" placeholder="имя-прокси" style="width:100%"></td>
+<td><select name="new_type" style="width:100%;padding:6px"><option>udp</option><option>tcp</option></select></td>
+<td><input name="new_lip" value="192.168.0.250" style="width:100%"></td>
+<td><input name="new_local" placeholder="лок" style="width:70px"></td>
+<td><input name="new_remote" placeholder="публ" style="width:70px"></td>
+<td></td><td></td>
+</tr>
+<tr>
+<td style="color:#9fe8cd">RTP-диапазон (звук)</td>
+<td>udp</td>
+<td>192.168.0.250 (фикс.)</td>
+<td><input name="rtp_base" value="__RTPBASE__" style="width:70px"></td>
+<td><input name="rtp_count" value="__RTPCOUNT__" style="width:70px"> шт.</td>
+<td>__RTPST__</td>
+<td></td>
+</tr>
+</table>
+<button type="submit">Сохранить и перезапустить тоннель</button>
+</form>
+<form method="post" action="/frp_restart"><button type="submit" style="display:inline;margin-top:10px">Только перезапустить тоннель</button></form>
+<p style="color:#9aa7b2;font-size:13px;margin-bottom:0">Осторожно: удаление или смена SIP/RTP-портов отключит телефоны до перенастройки. Перед сохранением делается резервная копия frpc-pbx.toml.</p>
 </div>
 <h2>Статус</h2>
 <div class="card"><p>Телефон (iPhone): <b>__PHONEST__</b></p><pre>__STATUS__</pre></div>
@@ -466,6 +580,27 @@ class H(BaseHTTPRequestHandler):
                       '<button type="submit" style="display:block">Включить транк</button></form>')
         import re as _re
         phone_st = 'Онлайн ✓' if _re.search(r'phone100/.*Avail', status) else 'Офлайн ✗'
+        import re as _re2
+        _hdr, _prox, _rtpbase, _rtpcount = frp_parse()
+        _fst = frp_status()
+        _rows = []
+        for _i, _x in enumerate(_prox):
+            _st = _fst['proxies'].get(_x['name'], '')
+            _sthtml = '<span class="ok">✓</span>' if _st == 'ok' else ('<span class="bad">' + esc(_st) + '</span>' if _st else '<span style="color:#9aa7b2">—</span>')
+            _rows.append('<tr>'
+                + '<td><input type="hidden" name="p_name_' + str(_i) + '" value="' + esc(_x['name']) + '"><code>' + esc(_x['name']) + '</code></td>'
+                + '<td><input type="hidden" name="p_type_' + str(_i) + '" value="' + esc(_x['type']) + '">' + esc(_x['type']) + '</td>'
+                + '<td><input name="p_lip_' + str(_i) + '" value="' + esc(_x['localIP']) + '" style="width:110px"></td>'
+                + '<td><input name="p_local_' + str(_i) + '" value="' + esc(_x['localPort']) + '" style="width:70px"></td>'
+                + '<td><input name="p_remote_' + str(_i) + '" value="' + esc(_x['remotePort']) + '" style="width:70px"></td>'
+                + '<td>' + _sthtml + '</td>'
+                + '<td><input type="checkbox" name="p_del_' + str(_i) + '" value="1" style="width:auto"></td>'
+                + '</tr>')
+        _frprows = ''.join(_rows) if _rows else '<tr><td colspan="7" style="color:#9aa7b2">Прокси не найдены — создайте ниже.</td></tr>'
+        _rtpst = _fst['proxies'].get('pbx-rtp-' + str(_rtpbase), '')
+        _rtpsthtml = '<span class="ok">✓</span>' if _rtpst == 'ok' else ('<span class="bad">' + esc(_rtpst) + '</span>' if _rtpst else '<span style="color:#9aa7b2">—</span>')
+        _svc = _fst['service']
+        _svchtml = '<span class="st-on">● активна</span>' if _svc == 'active' else '<span class="st-off">○ ' + esc(_svc) + '</span>'
         recs = list_records()
         recs_html = ''.join(rec_row(*r) for r in recs) if recs else '<tr><td colspan="4">Пока нет записей.</td></tr>'
         page = (PAGE.replace('__MSG__', msg)
@@ -481,7 +616,13 @@ class H(BaseHTTPRequestHandler):
                     .replace('__EXTPWDSET__', esc(cfg.get('extension_password', '')))
                     .replace('__PORTSET__', str(cfg.get('sip_port', '')))
                     .replace('__USERSET__', esc(cfg.get('admin_user', '')))
-                    .replace('__RECS__', recs_html))
+                    .replace('__RECS__', recs_html)
+                    .replace('__FRPSERVER__', esc(cfg.get('server_ip', '')))
+                    .replace('__FRPSVC__', _svchtml)
+                    .replace('__FRPROWS__', _frprows)
+                    .replace('__RTPBASE__', str(_rtpbase))
+                    .replace('__RTPCOUNT__', str(_rtpcount))
+                    .replace('__RTPST__', _rtpsthtml))
         body = page.encode()
         self.send_response(200)
         self.send_header('Content-Type', 'text/html; charset=utf-8')
@@ -652,6 +793,72 @@ class H(BaseHTTPRequestHandler):
                 self.render(); return
             open(SETTINGS_FILE, 'w').write('{"admin_enabled": false}')
             self.render('<div class="msg ok">Админка отключена. Это последний ответ. Включить обратно: /opt/pbx-admin/adminctl.sh on (по SSH на сервере). АТС продолжает работать.</div>')
+        elif self.path == '/frp_restart':
+            ok, err = frp_restart_svc()
+            if ok:
+                self.render('<div class="msg ok">Тоннель FRP перезапущен. Статус прокси — в разделе «Тоннель FRP».</div>')
+            else:
+                self.render('<div class="msg bad">Не удалось перезапустить тоннель: ' + esc(err) + '</div>')
+        elif self.path == '/frp_save':
+            header, proxies, base, count = frp_parse()
+            kept, seen_remote = [], set()
+            idx = 0
+            while ('p_name_' + str(idx)) in q:
+                name = q.get('p_name_' + str(idx), [''])[0].strip()
+                ptype = q.get('p_type_' + str(idx), ['udp'])[0].strip()
+                lip = q.get('p_lip_' + str(idx), ['192.168.0.250'])[0].strip()
+                lport = q.get('p_local_' + str(idx), [''])[0].strip()
+                rport = q.get('p_remote_' + str(idx), [''])[0].strip()
+                delete = q.get('p_del_' + str(idx), [''])[0]
+                idx += 1
+                if delete or not name:
+                    continue
+                if not re.fullmatch(r'[A-Za-z0-9_\-]+', name) or ptype not in ('udp', 'tcp'):
+                    self.render('<div class="msg bad">Неверное имя или тип прокси: ' + esc(name) + '</div>'); return
+                if not (lport.isdigit() and rport.isdigit() and 1 <= int(lport) <= 65535 and 1 <= int(rport) <= 65535):
+                    self.render('<div class="msg bad">Порты должны быть числами 1-65535: ' + esc(name) + '</div>'); return
+                if (ptype, rport) in seen_remote:
+                    self.render('<div class="msg bad">Публичный порт ' + rport + ' используется дважды.</div>'); return
+                seen_remote.add((ptype, rport))
+                if not re.fullmatch(r'[0-9.]+', lip):
+                    self.render('<div class="msg bad">Неверный локальный IP: ' + esc(lip) + '</div>'); return
+                kept.append({'name': name, 'type': ptype, 'localIP': lip, 'localPort': lport, 'remotePort': rport})
+            nn = q.get('new_name', [''])[0].strip()
+            if nn:
+                nt = q.get('new_type', ['udp'])[0].strip()
+                nl = q.get('new_local', [''])[0].strip()
+                nr = q.get('new_remote', [''])[0].strip()
+                nlp = q.get('new_lip', ['192.168.0.250'])[0].strip()
+                if not re.fullmatch(r'[A-Za-z0-9_\-]+', nn) or nt not in ('udp', 'tcp'):
+                    self.render('<div class="msg bad">Новый прокси: неверное имя или тип.</div>'); return
+                if not (nl.isdigit() and nr.isdigit() and 1 <= int(nl) <= 65535 and 1 <= int(nr) <= 65535):
+                    self.render('<div class="msg bad">Новый прокси: порты должны быть числами 1-65535.</div>'); return
+                if (nt, nr) in seen_remote:
+                    self.render('<div class="msg bad">Новый прокси: публичный порт ' + nr + ' уже занят.</div>'); return
+                seen_remote.add((nt, nr))
+                kept.append({'name': nn, 'type': nt, 'localIP': nlp, 'localPort': nl, 'remotePort': nr})
+            rb = q.get('rtp_base', [str(base)])[0].strip()
+            rc = q.get('rtp_count', [str(count)])[0].strip()
+            if not (rb.isdigit() and rc.isdigit() and 1 <= int(rb) <= 65535 and 1 <= int(rc) <= 200):
+                self.render('<div class="msg bad">RTP-диапазон: база и количество должны быть числами (до 200 портов).</div>'); return
+            rbn, rcn = int(rb), int(rc)
+            for n in range(rcn):
+                rp = str(rbn + n)
+                if ('udp', rp) in seen_remote:
+                    self.render('<div class="msg bad">Публичный порт ' + rp + ' пересекается с RTP-диапазоном.</div>'); return
+                seen_remote.add(('udp', rp))
+            txt = frp_toml_build(header, kept, rbn, rcn)
+            try:
+                import shutil, datetime as _dt
+                shutil.copy(FRPC_TOML, FRPC_TOML + '.bak-' + _dt.datetime.now().strftime('%Y%m%d-%H%M%S'))
+                open(FRPC_TOML, 'w', encoding='utf-8').write(txt)
+            except Exception as e:
+                self.render('<div class="msg bad">Не удалось записать frpc-pbx.toml: ' + esc(str(e)) + '</div>'); return
+            ok, err = frp_restart_svc()
+            if ok:
+                self.render('<div class="msg ok">Тоннель FRP сохранён и перезапущен: обычных прокси ' + str(len(kept)) + ', RTP-портов ' + str(rcn) + '.</div>')
+            else:
+                self.render('<div class="msg bad">Файл сохранён, но перезапуск не удался: ' + esc(err) + '</div>')
         else:
             self.send_response(404); self.end_headers()
 
