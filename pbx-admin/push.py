@@ -12,8 +12,8 @@ _NE = __import__('cryptography.hazmat.primitives.serialization', fromlist=['NoEn
 PRIV = _b64.urlsafe_b64encode(_k.private_bytes(_Enc.DER, _PF.PKCS8, _NE)).rstrip(b'=').decode()
 CLAIMS = {'sub': 'mailto:admin@appvk.ru'}
 
-REPEATS = 4
-INTERVAL = 8
+REPEATS = 6
+INTERVAL = 10
 
 def send_once(caller, subs):
     payload = json.dumps({
