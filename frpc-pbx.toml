@@ -403,5 +403,3 @@ type = "udp"
 localIP = "192.168.0.250"
 localPort = 10050
 remotePort = 10050
-[[proxies]]
-[[proxies]]
