@@ -133,12 +133,11 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(90% 50
 <section class='page' id='pageS' style='display:none'>
   <div class='settings'>
     <div class='srow'><div style='flex:1'><div class='stitle'>Push-уведомления</div><div class='ssub'>Показывать звонок на экране, когда приложение закрыто</div></div><button class='sw' id='pushSw'><span class='knob'></span></button></div>
-    <div class='srow'><div style='flex:1'><div class='stitle'>Микрофон</div><div class='ssub' id='micSub'>Запрашивается один раз при запуске</div></div><button class='sw' id='micSw'><span class='knob'></span></button></div>
     <div class='srow'><div style='flex:1'><div class='stitle'>Аккаунт</div><div class='ssub'>web100 @ pbx.appvk.ru</div></div></div>
     <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft</div></div></div>
   </div>
 </section>
-<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v36</div>
+<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v37</div>
 </div>
 <div class='incov' id='incov'>
   <div class='in-ava'><svg viewBox='0 0 24 24'><path d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg></div>
@@ -315,10 +314,7 @@ function loadHist(){
   }).catch(function(e){histEl.innerHTML='<div class="hmsg">Не удалось загрузить: '+(e.message||e)+'</div>';});
 }
 function b64u(v){var p='='.repeat((4-v.length%4)%4);var b=atob((v+p).replace(/-/g,'+').replace(/_/g,'/'));return new Uint8Array([].map.call(b,function(c){return c.charCodeAt(0)}));}
-var micSw=document.getElementById('micSw'),micSub=document.getElementById('micSub');
-function setMicUI(){var live=!!(micStream&&micStream.getAudioTracks().some(function(t){return t.readyState==='live';}));micSw.classList[live?'add':'remove']('on');micSub.textContent=live?'Разрешён, запомнен до закрытия приложения':(localStorage.getItem('micOff')?'Отключён вами':(micStream===null&&window._micFail?'Нет доступа — проверьте разрешения iOS':'Запрашивается один раз при запуске'));}
-function setMicUI(){var live=!!(micStream&&micStream.getAudioTracks().some(function(t){return t.readyState==='live';}));micSw.classList[live?'add':'remove']('on');micSub.textContent=live?'Включён — идёт звонок':(localStorage.getItem('micOff')?'Отключён вами':(window._micFail?'Нет доступа — проверьте разрешения iOS':'Выключен, включится при звонке'));}
-var pushSw=document.getElementById('pushSw');
+function setMicUI(){}
 function setPushUI(){var off=localStorage.getItem('pushOff');pushSw.classList[off?'remove':'add']('on');}
 function pushOff(){
   localStorage.setItem('pushOff','1');setPushUI();
