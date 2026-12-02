@@ -133,10 +133,10 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(90% 50
   <div class='settings'>
     <div class='srow'><div style='flex:1'><div class='stitle'>Push-уведомления</div><div class='ssub'>Показывать звонок на экране, когда приложение закрыто</div></div><button class='sw' id='pushSw'><span class='knob'></span></button></div>
     <div class='srow'><div style='flex:1'><div class='stitle'>Аккаунт</div><div class='ssub'>web100 @ pbx.appvk.ru</div></div></div>
-    <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft-v16</div></div></div>
+    <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft-v17</div></div></div>
   </div>
 </section>
-<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v16</div>
+<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v17 <span id='dbgln'></span></div>
 </div>
 <div class='incov' id='incov'>
   <div class='in-ava'><svg viewBox='0 0 24 24'><path d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg></div>
@@ -168,6 +168,7 @@ var bcall=document.getElementById('bcall'), bhang=document.getElementById('bhang
 var histEl=document.getElementById('hist'), calltmr=document.getElementById('calltimer');
 function show(el,on){el.classList[on?'remove':'add']('off');}
 function setSt(t,c){st.textContent=t;dot.className='dot'+(c?' '+c:'');}
+var dbgA=[];function dbg(t){try{dbgA.push(t);if(dbgA.length>9)dbgA.shift();var d=document.getElementById('dbgln');if(d)d.textContent=dbgA.join(' | ');}catch(x){}}
 function setState(t){stateEl.textContent=t;}
 function clearTimer(){if(tick){clearInterval(tick);tick=null;}secs=0;timerEl.textContent='';}
 function startTimer(){clearTimer();tick=setInterval(function(){secs++;var m=Math.floor(secs/60),s=secs%60;timerEl.textContent=calltmr.textContent=(m>0?m+':':'')+(m>0&&s<10?'0'+s:s);},1000);}
@@ -177,7 +178,7 @@ var aunlock=null;
 function getAUnlock(){if(!aunlock){try{aunlock=new(window.AudioContext||window.webkitAudioContext)();}catch(x){}}if(aunlock&&aunlock.state==='suspended'){try{aunlock.resume().catch(function(){});}catch(x){}}return aunlock;}
 function unlockAudioEl(){try{var ac=getAUnlock();var dest=ac.createMediaStreamDestination();audio.srcObject=dest.stream;var p=audio.play();if(p&&p.catch)p.catch(function(){});}catch(x){}}
 function waRoute(st){try{if(window._rsrc){try{window._rsrc.disconnect();}catch(e){}}window._rsrc=null;var ac=getAUnlock();if(!ac||ac.state!=='running'){return false;}window._rsrc=ac.createMediaStreamSource(st);window._rgain=ac.createGain();window._rgain.gain.value=1;window._rsrc.connect(window._rgain);window._rgain.connect(ac.destination);return true;}catch(x){return false;}}
-function playRemote(st){try{audio.srcObject=st;audio.volume=1;audio.muted=false;var p=audio.play();if(p&&p.catch)p.catch(function(){if(!waRoute(st)){audio.muted=false;}});try{audio.muted=true;setTimeout(function(){audio.muted=false;},120);}catch(x2){}}catch(x){}}
+var lastRst=null;function playRemote(st){try{lastRst=st;audio.srcObject=st;audio.volume=1;audio.muted=false;var p=audio.play();if(p&&p.then){p.then(function(){dbg('p+');}).catch(function(e){dbg('p!'+((e&&e.name)||'?'));waRoute(st);});}try{audio.muted=true;setTimeout(function(){audio.muted=false;},120);}catch(x2){}}catch(x){dbg('pX');}}
 try{document.addEventListener('touchstart',function(){unlockAudioEl();},{once:true,passive:true});document.addEventListener('click',function(){unlockAudioEl();},{once:true,passive:true});}catch(x){}
 var ringInt=null,vibInt=null;
 function ring(on){try{if(on){var c=new(window.AudioContext||window.webkitAudioContext)();var burst=function(){var t=c.currentTime;[440,480].forEach(function(f){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.04);g.gain.setValueAtTime(.09,t+.9);g.gain.linearRampToValueAtTime(0,t+.95);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1);});};burst();ringInt=setInterval(burst,3000);if(navigator.vibrate){try{navigator.vibrate([500,300,500]);vibInt=setInterval(function(){navigator.vibrate([500,300,500]);},3000);}catch(x){}}window._rc=c;}else{if(ringInt){clearInterval(ringInt);ringInt=null;}if(vibInt){clearInterval(vibInt);vibInt=null;}if(navigator.vibrate){try{navigator.vibrate(0);}catch(x){}}if(window._rc)window._rc.close();}}catch(e){}}
@@ -213,10 +214,10 @@ function connect(){
 setInterval(function(){if(typeof ua==='undefined'||!ua)return;if(!ua.isConnected()&&Date.now()-lastConnect>15000){setSt('Переподключение…','');connect();}},20000);
 var wlock=null;function keepAwake(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(w){wlock=w;}).catch(function(){});}else if(!on&&wlock){wlock.release().catch(function(){});wlock=null;}}catch(x){}}
 function wire(s){
-  s.on('peerconnection',function(ev){var pc=ev.peerconnection;pc.addEventListener('iceconnectionstatechange',function(){var st2=pc.iceConnectionState;if(st2==='checking')setState('Соединение…');else if(st2==='connected'||st2==='completed')setState('Разговор');else if(st2==='failed')setState('Канал не установлен');else if(st2==='disconnected')setState('Канал нестабилен…');});pc.addEventListener('addstream',function(e){playRemote(e.stream);});pc.addEventListener('track',function(e){if(e.track.kind==='audio'){playRemote((e.streams&&e.streams[0])||new MediaStream([e.track]));}});});
+  s.on('peerconnection',function(ev){dbg('pc');var pc=ev.peerconnection;pc.addEventListener('iceconnectionstatechange',function(){var st2=pc.iceConnectionState;dbg('i:'+st2.slice(0,4));if(st2==='checking')setState('Соединение…');else if(st2==='connected'||st2==='completed'){setState('Разговор');if(lastRst){try{audio.srcObject=lastRst;audio.muted=false;var p2=audio.play();if(p2&&p2.catch)p2.catch(function(){});dbg('rk');}catch(x3){}}}else if(st2==='failed')setState('Канал не установлен');else if(st2==='disconnected')setState('Канал нестабилен…');});pc.addEventListener('addstream',function(e){dbg('as');playRemote(e.stream);});pc.addEventListener('track',function(e){if(e.track.kind==='audio'){dbg('tr');playRemote((e.streams&&e.streams[0])||new MediaStream([e.track]));}});});
   s.on('progress',function(){setState('Гудки…');try{document.getElementById('callstate').textContent='Гудки…';}catch(x){}});
   s.on('accepted',function(){setState('Соединение…');show(bhang,1);bcall.classList.add('dis');document.getElementById('callstate').textContent='Соединение…';});
-  s.on('confirmed',function(){setState('Разговор');startTimer();show(bhang,1);show(bmute,1);show(bspk,1);bcall.classList.add('dis');keepAwake(true);document.getElementById('callstate').textContent='Разговор';try{var p=audio.play();if(p&&p.catch)p.catch(function(){});audio.muted=true;setTimeout(function(){audio.muted=false;},150);}catch(x){}});
+  s.on('confirmed',function(){setState('Разговор');startTimer();show(bhang,1);show(bmute,1);show(bspk,1);bcall.classList.add('dis');keepAwake(true);document.getElementById('callstate').textContent='Разговор';dbg('cf');try{var p=audio.play();if(p&&p.catch)p.catch(function(){});audio.muted=true;setTimeout(function(){audio.muted=false;},150);}catch(x){}var wdN=0;var wd=setInterval(function(){wdN++;try{if(audio.paused){var pp=audio.play();if(pp&&pp.catch)pp.catch(function(){});dbg('wd'+wdN+'P');}if(audio.muted){audio.muted=false;}if(wdN===4&&lastRst&&audio.currentTime<0.05){waRoute(lastRst);dbg('wa');}if(wdN>=8)clearInterval(wd);}catch(x4){}},1000);});
   s.on('ended',function(){session=null;idleUI();keepAwake(false);hideCall();loadHistSoon();});
   s.on('failed',function(e){session=null;idleUI();keepAwake(false);hideCall();setState('Не удалось: '+(e.cause||''));loadHistSoon();});
 }
