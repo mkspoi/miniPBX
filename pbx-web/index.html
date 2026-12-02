@@ -139,7 +139,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(90% 50
     <div class='srow'><div style='flex:1'><div class='stitle'>Версия</div><div class='ssub'>soft</div></div></div>
   </div>
 </section>
-<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v46</div>
+<div style='text-align:center;font-size:10px;color:#8b93a1;opacity:.55;padding:8px 0 2px'>soft-v47 <span id='dbgln'></span></div>
 </div>
 <div class='incov' id='incov'>
   <div class='in-ava'><svg viewBox='0 0 24 24'><path d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg></div>
@@ -347,7 +347,7 @@ document.addEventListener('visibilitychange',function(){
 });
 window.onerror=function(m){setState('JS: '+m);return false;};
 window.addEventListener('unhandledrejection',function(e){try{setState('JS-promise: '+(e.reason&&e.reason.message||e.reason));}catch(x){}});
-try{connect();}catch(x){dbg('cX');}
+try{dbg('st');connect();}catch(x){dbg('cX');}
 try{var rn=(parseInt(localStorage.getItem('rldN')||'0')+1)%5;localStorage.setItem('rldN',String(rn));if(rn<=2){setTimeout(function(){try{if(!ua||!ua.isConnected()){location.reload();}}catch(x){}},60000);}else{localStorage.removeItem('rldN');}}catch(x){}
 </script>
 <div class='rot'>&#128241; Поверните телефон вертикально</div>
