@@ -4,6 +4,7 @@ log.maxDays = 1
 serverAddr = "45.144.235.209"
 serverPort = 7000
 auth.token = "25e496b6611b4f3ad633e8cd508d5b5a20ad3f96e0eb9b07"
+udpPacketSize = 9000
 
 [[proxies]]
 name = "pbx-sip"
