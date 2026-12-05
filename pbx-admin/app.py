@@ -194,6 +194,32 @@ password=100500
 type=aor
 max_contacts=2
 remove_existing=yes
+
+[phone200]
+media_address=45.144.235.209
+type=endpoint
+context=from-internal
+disallow=all
+allow=opus
+allow=alaw
+auth=phone200
+aors=phone200
+direct_media=no
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes
+dtmf_mode=rfc4733
+[phone200]
+type=auth
+auth_type=userpass
+username=phone200
+password=P200-qz7K-mx94
+[phone200]
+type=aor
+max_contacts=2
+remove_existing=yes
+qualify_frequency=45
+qualify_timeout=3
 """
 
 def phones_conf(cfg):
